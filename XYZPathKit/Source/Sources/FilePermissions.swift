@@ -28,7 +28,7 @@
 import Foundation
 
 /// The permissions of a file.
-public struct FilePermissions: OptionSet, CustomStringConvertible {
+public struct FilePermissions: OptionSet, Sendable, CustomStringConvertible {
 
     /// The file can be read from.
     public static let read = FilePermissions(rawValue: 1)

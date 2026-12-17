@@ -9,7 +9,7 @@
 import Foundation
 
 /// File System Events.
-public struct DispatchFileSystemEvents: OptionSet, CustomStringConvertible, CustomDebugStringConvertible {
+public struct DispatchFileSystemEvents: OptionSet, Sendable, CustomStringConvertible, CustomDebugStringConvertible {
 
     // MARK: - Events
 

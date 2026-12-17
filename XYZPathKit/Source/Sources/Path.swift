@@ -42,7 +42,7 @@ public struct Path {
     public static let separator = "/"
 
     /// The root path.
-    public static let root = Path(separator)
+    public static var root: Path { Path(separator) }
 
     /// The path of the program's current working directory.
     public static var current: Path {

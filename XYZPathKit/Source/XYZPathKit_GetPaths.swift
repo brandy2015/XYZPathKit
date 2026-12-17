@@ -36,7 +36,7 @@ public func GetPathsInVideo(searchDepth:Int = 1) -> [Path] {
         if i^ != userVideo{
             do {       try i ->> (userVideo + i.fileName)}catch{print("再次尝试移动")
                 do {
-                    let 新命名 = XYZTime.NowString + i.fileName
+                    let 新命名 = XYZTimeKit().NowString + i.fileName
                     try i ->> (userVideo + 新命名)
                 }catch{print("移动失败")}
             }
@@ -60,7 +60,7 @@ public func GetPathsInPDF(searchDepth:Int = 1) -> [Path] {
         if i^ != userPDF{
             do {       try i ->> (userPDF + i.fileName)}catch{print("再次尝试移动")
                 do {
-                    let 新命名 = XYZTime.NowString + i.fileName
+                    let 新命名 = XYZTimeKit().NowString + i.fileName
                     try i ->> (userPDF + 新命名)
                 }catch{print("移动失败")}
             }

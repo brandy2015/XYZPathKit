@@ -61,13 +61,33 @@ import Foundation
 public struct FileKit {
 
     /// Shared json decoder instance
-    public static var jsonDecoder = JSONDecoder()
+    private static let jsonDecoderLock = NSLock()
+    nonisolated(unsafe) private static var jsonDecoderStorage = JSONDecoder()
+    public static var jsonDecoder: JSONDecoder {
+        get { jsonDecoderLock.lock(); defer { jsonDecoderLock.unlock() }; return jsonDecoderStorage }
+        set { jsonDecoderLock.lock(); defer { jsonDecoderLock.unlock() }; jsonDecoderStorage = newValue }
+    }
     /// Shared json encoder instance
-    public static var jsonEncoder = JSONEncoder()
+    private static let jsonEncoderLock = NSLock()
+    nonisolated(unsafe) private static var jsonEncoderStorage = JSONEncoder()
+    public static var jsonEncoder: JSONEncoder {
+        get { jsonEncoderLock.lock(); defer { jsonEncoderLock.unlock() }; return jsonEncoderStorage }
+        set { jsonEncoderLock.lock(); defer { jsonEncoderLock.unlock() }; jsonEncoderStorage = newValue }
+    }
     /// Shared property list decoder instance
-    public static var propertyListDecoder = PropertyListDecoder()
+    private static let propertyListDecoderLock = NSLock()
+    nonisolated(unsafe) private static var propertyListDecoderStorage = PropertyListDecoder()
+    public static var propertyListDecoder: PropertyListDecoder {
+        get { propertyListDecoderLock.lock(); defer { propertyListDecoderLock.unlock() }; return propertyListDecoderStorage }
+        set { propertyListDecoderLock.lock(); defer { propertyListDecoderLock.unlock() }; propertyListDecoderStorage = newValue }
+    }
     /// Shared property list encoder instance
-    public static var propertyListEncoder = PropertyListEncoder()
+    private static let propertyListEncoderLock = NSLock()
+    nonisolated(unsafe) private static var propertyListEncoderStorage = PropertyListEncoder()
+    public static var propertyListEncoder: PropertyListEncoder {
+        get { propertyListEncoderLock.lock(); defer { propertyListEncoderLock.unlock() }; return propertyListEncoderStorage }
+        set { propertyListEncoderLock.lock(); defer { propertyListEncoderLock.unlock() }; propertyListEncoderStorage = newValue }
+    }
 
 }
 

@@ -9,12 +9,12 @@
 import UIKit
 
 //获取系统的路径
-public let userDocument     = Path.userDocuments
-public let userCaches       = Path.userCaches
-public let userLibrary      = Path.userLibrary
-public let userDocChildens  = Path.userDocuments.children()
-public let userInbox        = Path.userDocuments   + "Inbox"
-public let userTemp         = Path.userTemporary
+public var userDocument: Path { Path.userDocuments }
+public var userCaches: Path { Path.userCaches }
+public var userLibrary: Path { Path.userLibrary }
+public var userDocChildens: [Path] { Path.userDocuments.children() }
+public var userInbox: Path { Path.userDocuments   + "Inbox" }
+public var userTemp: Path { Path.userTemporary }
 
 
 

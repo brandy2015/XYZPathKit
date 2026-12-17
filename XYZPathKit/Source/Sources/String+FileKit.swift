@@ -27,7 +27,7 @@
 
 import Foundation
 
-var ReadableWritableStringEncoding = String.Encoding.utf8
+let ReadableWritableStringEncoding = String.Encoding.utf8
 
 /// Allows String to be used as a ReadableWritable.
 extension String: ReadableWritable {

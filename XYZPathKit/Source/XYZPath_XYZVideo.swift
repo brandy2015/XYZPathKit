@@ -63,7 +63,7 @@ public func GetAudioFromVideo(videoURL: URL, completion: @escaping (Path?, Error
     }
 }
 
-public func removeAudioFromVideo(videoURL: URL, completion: @escaping (URL?, Error?) -> Void) -> Void {
+public func removeAudioFromVideo(videoURL: URL, completion: @escaping @Sendable (URL?, Error?) -> Void) -> Void {
     let composition = AVMutableComposition()
     let sourceAsset = AVURLAsset(url: videoURL)
     let compositionVideoTrack = composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)
@@ -78,11 +78,13 @@ public func removeAudioFromVideo(videoURL: URL, completion: @escaping (URL?, Err
     exporter!.outputURL = exportUrl
     exporter!.outputFileType = AVFileType.mov//AVFileTypeQuickTimeMovie
     exporter?.exportAsynchronously(completionHandler: {
-        DispatchQueue.main.async { completion(exporter?.outputURL, nil)}
+        let resultURL = exporter?.status == .completed ? exportUrl : nil
+        let resultError = exporter?.error
+        DispatchQueue.main.async { completion(resultURL, resultError) }
     })
 }
 
-public func mergeAudioToVideo(souceAudioPath: Path, souceVideoPath: Path, completion: @escaping (URL?, Error?) -> Void) -> Void {
+public func mergeAudioToVideo(souceAudioPath: Path, souceVideoPath: Path, completion: @escaping @Sendable (URL?, Error?) -> Void) -> Void {
     let composition = AVMutableComposition()
     let videoAsset = AVURLAsset(url: souceVideoPath.url)
     let audioAsset = AVURLAsset(url: souceAudioPath.url)
@@ -98,7 +100,9 @@ public func mergeAudioToVideo(souceAudioPath: Path, souceVideoPath: Path, comple
     exporter!.outputURL = exportUrl
     exporter!.outputFileType = .mov
     exporter?.exportAsynchronously(completionHandler: {
-        DispatchQueue.main.async { completion(exporter?.outputURL, nil)}
+        let resultURL = exporter?.status == .completed ? exportUrl : nil
+        let resultError = exporter?.error
+        DispatchQueue.main.async { completion(resultURL, resultError) }
     })
 }
 
